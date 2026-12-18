@@ -1,0 +1,7 @@
+{
+  "schema": "jeeboard-theme-download-v1",
+  "target": "18.8.3.1022711984-release-arm64-v8a",
+  "designCount": 500,
+  "themes": [],
+  "status": "awaiting native ZIP generation and device validation"
+}
