@@ -1,0 +1,25 @@
+name: Build experimental theme packs
+on:
+  push:
+    branches: [main]
+    paths:
+      - tools/build_themes.py
+      - catalog/designs.json
+      - .github/workflows/theme-packs.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Generate and validate 500 resource-only candidate themes
+        run: python3 tools/build_themes.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: jeeboard-experimental-native-themes
+          path: dist/
+          retention-days: 30
