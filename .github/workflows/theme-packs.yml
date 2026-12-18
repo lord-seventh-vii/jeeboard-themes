@@ -8,7 +8,7 @@ on:
       - .github/workflows/theme-packs.yml
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -23,3 +23,13 @@ jobs:
           name: jeeboard-experimental-native-themes
           path: dist/
           retention-days: 30
+      - name: Publish immutable experimental theme packs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if gh release view themes-v1 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo 'themes-v1 already exists; refusing to replace immutable packs'
+            exit 0
+          fi
+          gh release create themes-v1 dist/*.zip dist/experimental-catalog.json --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "JeeBoard themes v1 (experimental)" --prerelease --notes "500 original static palette variants in 10 Gboard v3-style resource-only packs. Archive structure checked; import and rendering on Gboard 18.8.3 not yet device-tested. No executable code or APKs."
